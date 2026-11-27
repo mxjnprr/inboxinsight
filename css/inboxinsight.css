@@ -1,0 +1,149 @@
+/* Copyright (C) 2026 Air MKG - GPL v3+
+ * Inbox, vue d'ensemble du tiers : bloc du module dans le panneau Dolibarr d'un mail. Classes « ibi- » du module,
+ * variables d'Inbox seulement (thèmes clair, sombre, contraste, couleur d'accent, densité). Aucune règle ne porte
+ * sur une classe d'Inbox. Tout est dessiné pour un panneau de 275 px de large ; au-delà (bandeau), les sections se
+ * rangent en colonnes.
+ */
+.ibi { display: flex; flex-direction: column; gap: var(--ibx-s2); min-width: 0; font-size: var(--ibx-fs-sm); color: var(--ibx-text); }
+/* Le bouton replier reste à la hauteur de la première rangée de pastilles, quelle que soit sa taille (Inbox l'agrandit
+   à 44 px sur les écrans tactiles et étroits) */
+.ibi__top { position: relative; min-height: 1.125rem; padding-right: 2rem; }
+.ibi__chips { display: flex; flex-wrap: wrap; gap: var(--ibx-s1); min-width: 0; }
+.ibi-chip { display: inline-flex; align-items: center; gap: 0.25rem; max-width: 100%; }
+.ibi-chip .ibx-icon { flex: none; width: 0.875em; height: 0.875em; }
+.ibi__fold { position: absolute; top: 0.5625rem; right: 0; translate: 0 -50%; }
+.ibi__fold .ibx-icon { transition: transform var(--ibx-dur, .18s) ease-out; }
+.ibi.is-folded .ibi__fold .ibx-icon { transform: rotate(-90deg); }
+.ibi__main { display: flex; flex-direction: column; gap: var(--ibx-s2); min-width: 0; }
+.ibi__main[hidden] { display: none; }
+.ibi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Chiffres clés : deux par rangée dans le panneau, quatre en bandeau */
+.ibi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); gap: var(--ibx-s1); margin: 0; }
+.ibi-kpi { display: flex; flex-direction: column; min-width: 0; padding: var(--ibx-s2); background: var(--ibx-bg); border: 1px solid var(--ibx-border); border-radius: var(--ibx-radius); }
+.ibi-kpi__label { margin: 0; font-size: var(--ibx-fs-xs); color: var(--ibx-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ibi-kpi__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.375rem; margin: 0; font-size: var(--ibx-fs-lg, 1.0625rem); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.ibi-kpi__value > .ibx-icon { align-self: center; width: 0.875em; height: 0.875em; }
+.ibi-kpi__note { margin: 0; font-size: var(--ibx-fs-xs); color: var(--ibx-text-faint); overflow-wrap: anywhere; }
+.ibi-kpi--danger { border-color: var(--ibx-danger); }
+.ibi-kpi--danger .ibi-kpi__value, .ibi-kpi--danger .ibi-kpi__note { color: var(--ibx-danger); }
+.ibi-kpi--warning .ibi-kpi__value, .ibi-kpi--warning .ibi-kpi__note { color: var(--ibx-warning); }
+.ibi-kpi--ok .ibi-kpi__value > .ibx-icon { color: var(--ibx-success); }
+.ibi-delta { font-size: var(--ibx-fs-sm); font-weight: 600; white-space: nowrap; }
+.ibi-delta--ok { color: var(--ibx-success); }
+.ibi-delta--warning { color: var(--ibx-warning); }
+
+/* Sections : une colonne dans le panneau de droite, plusieurs quand le panneau est en bandeau au-dessus du mail */
+.ibi__body { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: var(--ibx-s1); align-items: start; }
+.ibi-sec { min-width: 0; background: var(--ibx-bg); border: 1px solid var(--ibx-border); border-radius: var(--ibx-radius); }
+.ibi-sec__head { display: flex; align-items: stretch; margin: 0; font-size: inherit; font-weight: 400; }
+.ibi-sec__toggle { flex: 1; display: flex; align-items: flex-start; gap: var(--ibx-s1); min-width: 0; padding: 0.4375rem var(--ibx-s2); border: 0; border-radius: var(--ibx-radius); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ibi-sec__toggle:hover { background: var(--ibx-bg-hover, var(--ibx-bg-sunken)); }
+.ibi-sec__toggle:focus-visible, .ibi-sec__link:focus-visible, .ibi-mail__go:focus-visible { outline: 2px solid var(--ibx-accent); outline-offset: -2px; }
+.ibi-sec__toggle > .ibx-icon { flex: none; width: 0.875rem; height: 0.875rem; margin-top: 0.0625rem; color: var(--ibx-text-faint); transition: transform var(--ibx-dur, .18s) ease-out; }
+.ibi-sec.is-open > .ibi-sec__head .ibi-sec__toggle > .ibx-icon { transform: rotate(90deg); }
+.ibi-sec__text { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
+.ibi-sec__title { font-size: var(--ibx-fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ibx-text-muted); }
+.ibi-sec__note { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ibx-text-faint); overflow-wrap: anywhere; }
+.ibi-sec__sum { font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ibi-sec__sum .ibx-icon { width: 0.875em; height: 0.875em; margin-right: 0.25rem; vertical-align: -0.0625em; }
+.ibi-sec__sum--danger { color: var(--ibx-danger); }
+.ibi-sec__sum--warning { color: var(--ibx-warning); }
+/* Section ouverte : le résumé se lit dans son détail */
+.ibi-sec.is-open .ibi-sec__sum { display: none; }
+.ibi-sec__link { flex: none; display: flex; align-items: flex-start; padding: 0.4375rem var(--ibx-s2); border-radius: var(--ibx-radius); color: var(--ibx-text-faint); }
+.ibi-sec__link:hover { color: var(--ibx-accent); }
+.ibi-sec__link .ibx-icon { width: 0.875rem; height: 0.875rem; margin-top: 0.0625rem; }
+.ibi-sec__body { padding: 0 var(--ibx-s2) var(--ibx-s2); }
+.ibi-sec__body[hidden] { display: none; }
+
+/* Lignes : libellé à gauche, valeur à droite, détail dessous */
+.ibi-rows { display: flex; flex-direction: column; margin: 0; }
+.ibi-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--ibx-s2); align-items: baseline; padding: 0.1875rem 0; }
+.ibi-row + .ibi-row { border-top: 1px solid var(--ibx-border); }
+.ibi-row__label { margin: 0; color: var(--ibx-text-muted); overflow-wrap: anywhere; }
+.ibi-row__val { margin: 0; max-width: 10rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ibi-row a { color: inherit; text-decoration: none; border-radius: var(--ibx-radius-sm); }
+.ibi-row a:hover, .ibi-row a:focus-visible { color: var(--ibx-accent); text-decoration: underline; }
+.ibi-row__val .ibx-icon { width: 0.875em; height: 0.875em; margin-right: 0.25rem; vertical-align: -0.0625em; }
+.ibi-row__note { grid-column: 1 / -1; margin: 0; font-size: var(--ibx-fs-xs); color: var(--ibx-text-faint); overflow-wrap: anywhere; }
+.ibi-row--danger .ibi-row__val { color: var(--ibx-danger); }
+.ibi-row--warning .ibi-row__val { color: var(--ibx-warning); }
+.ibi-row--ok .ibi-row__val { font-weight: 400; color: var(--ibx-text-muted); }
+.ibi-row--ok .ibi-row__val .ibx-icon { color: var(--ibx-success); }
+/* Chose nommée (ticket, projet, produit) : son nom est le texte, la valeur reste à droite */
+.ibi-row--item .ibi-row__label { color: var(--ibx-text); }
+.ibi-row--item .ibi-row__val { font-weight: 400; color: var(--ibx-text-muted); white-space: nowrap; }
+.ibi-row--wide .ibi-row__label { grid-column: 1 / -1; }
+
+/* Chiffre principal et évolution */
+.ibi-hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--ibx-s2); margin-bottom: var(--ibx-s2); }
+.ibi-hero__value { font-size: var(--ibx-fs-xl, 1.25rem); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ibi-hero__label { flex-basis: 100%; font-size: var(--ibx-fs-xs); color: var(--ibx-text-muted); }
+
+/* Barres : une seule série, couleur d'accent ; fines, arrondies en haut, posées sur la ligne de base */
+.ibi-chart { margin: 0 0 var(--ibx-s2); }
+.ibi-chart__cap { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ibx-s2); margin-bottom: var(--ibx-s1); color: var(--ibx-text-muted); }
+.ibi-chart__cap b { color: var(--ibx-text); font-variant-numeric: tabular-nums; }
+.ibi-bars { display: flex; align-items: stretch; gap: 2px; }
+.ibi-bar { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 0.125rem; min-width: 0; border-radius: var(--ibx-radius-sm); cursor: default; }
+.ibi-bar:focus-visible { outline: 2px solid var(--ibx-accent); outline-offset: 1px; }
+.ibi-bar__val { font-size: var(--ibx-fs-xs); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ibx-text-muted); }
+.ibi-bar__track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 3.5rem; border-bottom: 1px solid var(--ibx-border-strong); }
+.ibi-bar__fill { width: 100%; max-width: 1.5rem; min-height: 0; background: var(--ibx-accent); border-radius: 4px 4px 0 0; transition: filter var(--ibx-dur, .18s) ease-out; }
+.ibi-bar__x { font-size: var(--ibx-fs-xs); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ibx-text-muted); }
+.ibi-bar.is-active .ibi-bar__val, .ibi-bar.is-active .ibi-bar__x { color: var(--ibx-text); }
+.ibi-bar.is-active .ibi-bar__fill { filter: brightness(1.15); }
+/* Année en cours : pas finie, donc hachurée (et dite dans le détail), pas seulement plus claire */
+.ibi-bar.is-current .ibi-bar__fill { background: repeating-linear-gradient(135deg, var(--ibx-accent) 0 3px, var(--ibx-accent-soft) 3px 6px); box-shadow: inset 0 0 0 1px var(--ibx-accent); }
+.ibi-readout { min-height: 1.25em; margin: var(--ibx-s1) 0 0; font-size: var(--ibx-fs-xs); color: var(--ibx-text-faint); }
+.ibi-readout.is-on { color: var(--ibx-text); }
+
+/* 12 derniers mois : petites barres en retrait, le mois en cours en couleur d'accent */
+.ibi-chart--spark .ibi-bars { position: relative; padding-bottom: 1rem; }
+.ibi-chart--spark .ibi-bar__track { height: 1.75rem; }
+.ibi-chart--spark .ibi-bar__fill { max-width: none; border-radius: 2px 2px 0 0; background: var(--ibx-border-strong); }
+.ibi-chart--spark .ibi-bar.is-current .ibi-bar__fill { background: var(--ibx-accent); box-shadow: none; }
+.ibi-chart--spark .ibi-bar.is-active .ibi-bar__fill { background: var(--ibx-accent); filter: none; }
+.ibi-chart--spark .ibi-bar__x { position: absolute; bottom: 0; }
+.ibi-chart--spark .ibi-bar:first-child .ibi-bar__x { left: 0; }
+.ibi-chart--spark .ibi-bar:last-child .ibi-bar__x { right: 0; }
+/* Le titre « 12 derniers mois » laisse place au mois survolé ; le total s'efface pour ne pas montrer deux montants */
+.ibi-chart--spark .ibi-readout { min-height: 0; margin: 0; font-size: inherit; color: var(--ibx-text-muted); }
+.ibi-chart--spark .ibi-readout.is-on { color: var(--ibx-text); }
+.ibi-chart--spark .ibi-readout.is-on + b { display: none; }
+.ibi-chart--spark { margin-bottom: var(--ibx-s1); }
+
+/* Derniers mails : sens, objet sur une ligne, date */
+.ibi-sub { margin: var(--ibx-s2) 0 0.125rem; font-size: var(--ibx-fs-xs); color: var(--ibx-text-muted); }
+.ibi-mails { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--ibx-s1)); padding: 0; list-style: none; }
+.ibi-mail__line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ibx-s1); width: 100%; box-sizing: border-box; padding: 0.1875rem var(--ibx-s1); border: 0; border-radius: var(--ibx-radius-sm); background: none; color: inherit; font: inherit; text-align: left; }
+.ibi-mail__go { cursor: pointer; }
+.ibi-mail__go:hover { background: var(--ibx-bg-hover, var(--ibx-bg-sunken)); }
+.ibi-mail__go:hover .ibi-mail__subject { color: var(--ibx-accent); }
+.ibi-mail__dir { display: flex; color: var(--ibx-text-faint); }
+.ibi-mail__dir .ibx-icon { width: 0.875rem; height: 0.875rem; }
+.ibi-mail__subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ibi-mail__date { font-size: var(--ibx-fs-xs); font-variant-numeric: tabular-nums; color: var(--ibx-text-faint); white-space: nowrap; }
+.ibi-mail.is-current .ibi-mail__subject { font-weight: 600; }
+.ibi-mail.is-current .ibi-mail__dir { color: var(--ibx-accent); }
+
+/* Notes de la fiche du tiers */
+.ibi-note { margin: 0; padding: var(--ibx-s1) var(--ibx-s2); border-left: 2px solid var(--ibx-accent); background: var(--ibx-bg-sunken); border-radius: 0 var(--ibx-radius-sm) var(--ibx-radius-sm) 0; overflow-wrap: anywhere; }
+.ibi-note b { display: block; font-size: var(--ibx-fs-xs); color: var(--ibx-text-muted); }
+
+/* Écran tactile : des cibles d'au moins 44 px */
+@media (pointer: coarse) {
+	.ibi__top { padding-right: 3rem; }
+	.ibi__fold { min-width: 2.75rem; min-height: 2.75rem; }
+	.ibi-sec__toggle, .ibi-sec__link { min-height: 2.75rem; align-items: center; }
+	.ibi-sec__link { min-width: 2.75rem; justify-content: center; }
+	.ibi-mail__line { min-height: 2.25rem; }
+}
+@media (forced-colors: active) {
+	.ibi-bar__fill, .ibi-chart--spark .ibi-bar__fill { background: CanvasText; forced-color-adjust: none; }
+	.ibi-bar.is-current .ibi-bar__fill { background: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.ibi__fold .ibx-icon, .ibi-sec__toggle > .ibx-icon, .ibi-bar__fill { transition: none; }
+}

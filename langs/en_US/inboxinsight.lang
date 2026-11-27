@@ -1,0 +1,287 @@
+# InboxInsight: overview of the thirdparty in the panel of a mail of Inbox
+Module500571Name = InboxInsight
+Module500571Desc = Inbox: overview of the thirdparty in the panel of a mail (mails exchanged, revenue by year, orders, invoices, late payments, tickets, agenda, projects, contracts)
+InboxInsightTitle = Overview
+InboxInsightFold = Fold the overview
+InboxInsightUnfold = Show the details
+InboxInsightUnknown = Unknown in Dolibarr
+InboxInsightClosed = Closed thirdparty
+InboxInsightNone = None
+InboxInsightNoneF = None
+InboxInsightToday = today
+InboxInsightYesterday = yesterday
+InboxInsightAgoDays = %s d ago
+InboxInsightAgoMonths = %s months ago
+InboxInsightAgoYears = %s years ago
+InboxInsightInDays = in %s d
+InboxInsightInMonths = in %s months
+InboxInsightInYears = in %s years
+InboxInsightSince = since %s
+InboxInsightDays = %s d
+InboxInsightAverage = average %s
+InboxInsightInclTax = incl. tax
+InboxInsightQty = qty %s
+InboxInsightLateCount = late: %s
+
+# Links
+InboxInsightLinkCard = Thirdparty card
+InboxInsightLinkOrders = Orders
+InboxInsightLinkInvoices = Invoices
+
+# Key figures
+InboxInsightKpiRevenue = Revenue excl. tax %s
+InboxInsightKpiRevenueNote = %s: %s
+InboxInsightKpiDue = Left to pay
+InboxInsightKpiDueNone = nothing to pay
+InboxInsightKpiLastOrder = Last order
+InboxInsightKpiPrevMail = Previous mail
+InboxInsightKpiMails = Mails exchanged
+InboxInsightKpiPurchase = Purchases excl. tax %s
+InboxInsightKpiToPay = We owe them
+
+# Mails
+InboxInsightSecMails = Mails with this address
+InboxInsightSecMailsSoc = Mails exchanged
+InboxInsightMailPrevIn = Previous received
+InboxInsightMailPrevOut = Previous sent
+InboxInsightMailFirst = First mail from this sender
+InboxInsightMailFirstShort = First mail
+InboxInsightMailCount = Mails exchanged
+InboxInsightMailCountValue = received: %s · sent: %s
+InboxInsightMailPending = Not answered by us
+InboxInsightMailPendingValue = %s mails received
+InboxInsightMailNeverAnswered = never answered
+InboxInsightAlertPending = %s mails not answered
+InboxInsightMailPeople = Who writes
+InboxInsightMailBoxes = Mailboxes concerned
+InboxInsightMailBounce = Mails not delivered to this address
+InboxInsightMailBounceLast = last failure on %s
+InboxInsightAlertBounce = Address failing delivery
+InboxInsightMailLast = Last mails
+InboxInsightMailMonths = Mails over 12 months
+InboxInsightNoSubject = (no subject)
+InboxInsightOpenMail = Open this mail
+InboxInsightReceived = Received
+InboxInsightSent = Sent
+InboxInsightCurrentMail = mail opened
+InboxInsightSumMails = received: %s · sent: %s
+InboxInsightLineMails = Mails received: %s, sent: %s · previous received: %s
+InboxInsightMailWaiting = Not answered for
+InboxInsightAlertWaiting = Waiting for an answer for %s
+InboxInsightReplyTime = Our reply time
+InboxInsightReplyTimeNote = median over %s answers
+InboxInsightAnsweredBy = by %s
+InboxInsightMailAssigned = Usually handled by
+InboxInsightDurMin = %s min
+InboxInsightDurHours = %s h
+
+# Thirdparty
+InboxInsightSecIdentity = Card and terms
+InboxInsightCustomerSince = Customer since
+InboxInsightCreated = Thirdparty created on
+InboxInsightCustomerCode = Customer code
+InboxInsightSalesRep = Followed by
+InboxInsightContactJob = Job of the contact
+InboxInsightContacts = Active contacts
+InboxInsightPayTerms = Payment terms
+InboxInsightPayMode = Payment mode
+InboxInsightDiscount = Usual discount
+InboxInsightPriceLevel = Price level
+InboxInsightVat = VAT number
+InboxInsightNotes = Notes
+InboxInsightNoEmailing = Refuses mailings
+InboxInsightInactive = No invoice for %s months
+InboxInsightSumSince = customer since %s
+InboxInsightSumCreated = created in %s
+InboxInsightSumRep = followed by %s
+InboxInsightProspectStatus = Prospecting status
+InboxInsightProspectLevel = Potential
+InboxInsightTagPotential = Potential: %s
+InboxInsightTagRank = Customer no. %s
+
+# Revenue
+InboxInsightSecRevenue = Revenue excl. tax
+InboxInsightRevenueYtd = %s to date
+InboxInsightRevenueTotal = Total invoiced
+InboxInsightRevenueTotalNote = %s since %s · average %s
+InboxInsightNoInvoice = No invoice
+InboxInsightDeltaTitle = Against %s invoiced on %s
+InboxInsightChartYears = Revenue excl. tax by year
+InboxInsightChartMonths = Last 12 months
+InboxInsightChartHint = Hatched: %s, current year
+InboxInsightBarYear = %s: %s excl. tax · %s
+InboxInsightBarYearPartial = %s (current year): %s excl. tax · %s
+InboxInsightMargin = Margin over 12 months
+InboxInsightMarginRate = %s %% of the revenue
+InboxInsightCreditNotes = Credit notes over %s months
+InboxInsightSumRevenue = %s: %s · total %s
+InboxInsightLineRevenue = Revenue excl. tax: %s %s · %s %s · total %s
+InboxInsightWeight = Weight over 12 months
+InboxInsightWeightValue = %s %% of the revenue
+InboxInsightWeightNote = customer no. %s out of %s
+InboxInsightSeason = Seasonality (%s to %s)
+InboxInsightSeasonMonths = Strong months
+InboxInsightSeasonNone = even over the year
+InboxInsightSeasonNow = this month is one of them
+InboxInsightSeasonBar = %s: %s %% of the revenue invoiced
+
+# Orders
+InboxInsightSecOrders = Orders
+InboxInsightOrderLast = Last order
+InboxInsightOrderOpen = In progress
+InboxInsightOrderTotal = Number of orders
+InboxInsightOrderRhythm = Usual rhythm
+InboxInsightOrderRhythmValue = every %s d
+InboxInsightOrderOverdue = no order for %s d
+InboxInsightAlertRhythm = Orders less than usual
+InboxInsightShipLast = Last shipment
+InboxInsightSumOpen = in progress: %s
+InboxInsightSumLast = last %s
+InboxInsightLineOrders = Last order on %s · %s in progress
+InboxInsightDeliveryLate = Delivery late
+InboxInsightAlertDelivery = Delivery %s d late
+InboxInsightDeliveryNext = Next delivery planned
+InboxInsightToShip = To ship
+InboxInsightToShipNote = partly shipped: %s
+InboxInsightSumDeliveryLate = delivery late: %s
+
+# Proposals
+InboxInsightSecProposals = Proposals
+InboxInsightPropalOpen = Open
+InboxInsightPropalRate = Signature rate
+InboxInsightPropalRateNote = %s signed out of %s
+InboxInsightPropalLast = Last proposal
+InboxInsightSumOpenAmount = open: %s (%s)
+InboxInsightSumNoneOpen = none open
+InboxInsightSumRate = %s %% signed
+InboxInsightPropalSoon = Expiring soon
+InboxInsightPropalSoonNote = validity ends on %s (%s)
+InboxInsightPropalExpired = Validity over
+InboxInsightAlertPropalSoon = A proposal expires %s
+InboxInsightSumExpiring = expiring soon: %s
+
+# Invoices
+InboxInsightSecInvoices = Invoices and payments
+InboxInsightInvoiceLast = Last invoice
+InboxInsightInvoiceOpen = Left to pay
+InboxInsightInvoiceLate = Unpaid and late
+InboxInsightInvoiceLateNote = the oldest: %s d late
+InboxInsightOutstanding = Outstanding / limit
+InboxInsightOverLimit = Outstanding limit exceeded
+InboxInsightCreditAvailable = Credit notes and deposits to use
+InboxInsightPayDelay = Average payment delay
+InboxInsightPayLate = %s d after the due date on average (%s)
+InboxInsightPayOnTime = %son time (%s)
+InboxInsightAlertSlowPayer = Pays %s d after the due date
+InboxInsightSumDue = left to pay %s
+InboxInsightSumNothingDue = nothing to pay
+InboxInsightSumLate = late: %s
+InboxInsightLineInvoices = Left to pay: %s (%s), late: %s
+
+# Tickets
+InboxInsightSecTickets = Tickets
+InboxInsightTicketOpen = Open
+InboxInsightTicketTotal = Number of tickets
+InboxInsightTicketLast = last on %s (%s)
+InboxInsightSumTickets = open: %s · total: %s
+
+# Agenda
+InboxInsightSecAgenda = Agenda
+InboxInsightEventNext = Next event
+InboxInsightEventLast = Last event
+InboxInsightAlertEvent = Event planned on %s
+InboxInsightSumNext = next on %s
+InboxInsightSumLastEvent = last on %s
+
+# Projects
+InboxInsightSecProjects = Projects
+InboxInsightProjectOpen = Open projects
+InboxInsightProjectOpp = Open opportunities
+InboxInsightProjectOppNote = count: %s
+InboxInsightSumProjects = open: %s
+
+# Contracts
+InboxInsightSecContracts = Contracts
+InboxInsightContractActive = Running contracts
+InboxInsightContractLines = running services: %s
+InboxInsightContractNextEnd = Next end date
+InboxInsightContractExpired = Expired services not closed
+InboxInsightAlertContract = Expired contract services: %s
+InboxInsightSumContracts = running: %s
+InboxInsightSumEnd = ends on %s
+
+# Interventions
+InboxInsightSecInterventions = Interventions
+InboxInsightInterOpen = In progress
+InboxInsightInterTotal = Number of interventions
+
+# Products
+InboxInsightSecProducts = Most bought products (%s months)
+
+# Supplier
+InboxInsightSecSupplier = Purchases from this supplier
+InboxInsightPurchaseYear = Purchases excl. tax %s
+InboxInsightPurchasePrev = %s: %s
+InboxInsightPurchaseTotal = Total purchased excl. tax
+InboxInsightPurchaseLast = Last invoice received
+InboxInsightPurchaseToPay = Invoices to pay
+InboxInsightPurchaseOrders = Orders in progress
+InboxInsightSumPurchase = %s: %s
+InboxInsightSumToPay = to pay %s
+InboxInsightReceptionLate = Receptions late
+InboxInsightAlertReception = Reception %s d late
+InboxInsightSumReceptionLate = reception late: %s
+
+# Counts: singular (1) and plural (N)
+InboxInsightNInvoice1 = %s invoice
+InboxInsightNInvoiceN = %s invoices
+InboxInsightNCredit1 = %s credit note
+InboxInsightNCreditN = %s credit notes
+InboxInsightNOrder1 = %s order
+InboxInsightNOrderN = %s orders
+InboxInsightNPropal1 = %s proposal
+InboxInsightNPropalN = %s proposals
+InboxInsightAlertLate1 = %s invoice late
+InboxInsightAlertLateN = %s invoices late
+InboxInsightAlertTicket1 = %s open ticket
+InboxInsightAlertTicketN = %s open tickets
+
+# Settings
+InboxInsightSetup = Settings of InboxInsight
+InboxInsightSetupIntro = Choose what the block « Overview » shows in the panel of a mail. Everything is shown by default. What is switched off is no longer computed, for every user. The rights of Dolibarr still decide what each user sees among what is left on. The change applies to the next mail opened.
+InboxInsightSetGroupTOP = Top of the block
+InboxInsightSetGroupSECTIONS = Sections
+InboxInsightSetGroupDETAILS = Details inside the sections
+InboxInsightSetKPIS = Key figures
+InboxInsightSetKPISHelp = The four figures on top: revenue of the year, left to pay, last order, previous mail
+InboxInsightSetNOTES = Notes of the thirdparty card
+InboxInsightSetNOTESHelp = Private then public note, seen by whoever may read the thirdparty
+InboxInsightSetREVENUE = Revenue (chart by year, last 12 months)
+InboxInsightSetSUPPLIER = Purchases from the supplier
+InboxInsightSetMAILS = Mails exchanged
+InboxInsightSetINVOICES = Invoices and payments
+InboxInsightSetORDERS = Orders
+InboxInsightSetPROPOSALS = Proposals
+InboxInsightSetTICKETS = Tickets
+InboxInsightSetAGENDA = Agenda
+InboxInsightSetPROJECTS = Projects
+InboxInsightSetCONTRACTS = Contracts
+InboxInsightSetINTERVENTIONS = Interventions
+InboxInsightSetPRODUCTS = Most bought products
+InboxInsightSetPRODUCTSHelp = By the customer, and from the supplier in the section of the purchases
+InboxInsightSetIDENTITY = Card and terms
+InboxInsightSetREVENUE_WEIGHT = Weight and rank of the customer
+InboxInsightSetREVENUE_WEIGHTHelp = Reads the invoices of every customer over 12 months: switch it off if the block is slow, or if the rank must not be shown
+InboxInsightSetREVENUE_SEASON = Seasonality and strong months
+InboxInsightSetREVENUE_MARGIN = Margin over 12 months
+InboxInsightSetMAIL_LAST = List of the last mails
+InboxInsightSetMAIL_REPLY = Reply time and conversation waiting
+InboxInsightSetMAIL_WHO = Who deals with them
+InboxInsightSetMAIL_WHOHelp = Who sent our last mail, who the mails of the thirdparty are assigned to, who writes on their side, mailboxes concerned
+InboxInsightSetMAIL_BOUNCE = Mails not delivered to the address
+InboxInsightSetPAY_DELAY = Payment delay and slow payer alert
+InboxInsightSetORDER_DELIVERY = Deliveries and shipments
+InboxInsightSetORDER_DELIVERYHelp = Late deliveries, next delivery, orders to ship, last shipment
+InboxInsightSetORDER_RHYTHM = Usual rhythm of the orders
+InboxInsightSetPROPAL_EXPIRE = Proposals about to expire
+InboxInsightSetPROSPECT = Prospecting status and potential

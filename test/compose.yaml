@@ -1,0 +1,35 @@
+# Banc de test jetable : Dolibarr 24 + Inbox + InboxInsight sur une base de test, jamais une vraie base.
+#   test/install.sh        monte le banc, installe Dolibarr, active les modules, crée les données de test
+#   test/install.sh down   le supprime (base comprise)
+# Back-office : http://localhost:8097/ (admin / inboxinsight-test)
+#
+# L'image « dolecommerce-web » (Dolibarr 24.0.2, PHP 8.4, Apache) est celle du dépôt « Module Dolibarr E-Commerce »
+# (tools/dev/Dockerfile) : la construire là-bas si elle manque.
+name: inboxinsight-test
+
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: inboxinsight-root
+      MARIADB_DATABASE: inboxinsight_test
+      MARIADB_USER: dolibarr
+      MARIADB_PASSWORD: dolibarr
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  web:
+    image: dolecommerce-web:latest
+    ports:
+      - "127.0.0.1:8097:80"
+    volumes:
+      - ../../dolibarr_inbox:/var/www/html/custom/inbox:ro
+      - ..:/var/www/html/custom/inboxinsight:ro
+    depends_on:
+      db:
+        condition: service_healthy
